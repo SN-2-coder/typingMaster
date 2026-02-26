@@ -32,4 +32,22 @@ def handle_submit(e):
     
     user_input.on_submit = handle_submit    
     
+    progress_label.value = f"{state['idx']} words typed out of {len(words)}"
+    
+if state["idx"] < len(words):   
+    word_to_type.value = words[state["idx"]]
+    
+else:
+    accuracy = (state["correct"] / len(words)) * 100
+    word_to_type.value = "Game Finished!"
+    accuracy_label.value = f"Accuracy: {accuracy:.2f}%"
+    user_input.disabled = True
+    
+    page.update()
+    
+    page.add(word_to_type, user_input, status_label, progress_label, accuracy_label)
+    
+    ft.app(target=main)
+    
+    
     
